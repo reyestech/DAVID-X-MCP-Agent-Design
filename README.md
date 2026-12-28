@@ -25,17 +25,14 @@ I started with one agent, D.A.V.I.D., built in Microsoft 365 Copilot Agent Build
 
 ```mermaid
 flowchart TD
-    T["🎫 Ticket"] --> A["📥 Intake<br/>What's missing?"]
-    A --> Q{"🙋 Technician<br/>fills in the blanks"}
-    Q --> B["📚 Runbook<br/>Which guide fits?"]
-    B -->|None approved| E["📣 Escalate"]
-    B --> C["✅ Planner<br/>Checklist with sources"]
-    C --> W["🙋 Technician<br/>does the work"]
-    W --> D["📝 Documentation<br/>Notes from confirmed steps"]
-    D --> R["🙋 Technician<br/>reviews and submits"]
+    A["📥 Intake<br/>reads the ticket"] -->|"🙋 I fill in the blanks"| B["📚 Runbook<br/>finds the right guide"]
+    B -->|"🙋 I confirm it"| C["✅ Planner<br/>builds the checklist"]
+    B -->|"None approved"| E["📣 Escalate"]
+    C -->|"🙋 I do the work"| D["📝 Documentation<br/>drafts the notes"]
+    D -->|"🙋 I review them"| F["📤 I submit the notes"]
 ```
 
-The 🧭 **Orchestrator** passes the work from one agent to the next.
+There's a person between every step. The 🧭 **Orchestrator** passes the work from one agent to the next.
 
 ---
 
@@ -105,6 +102,7 @@ This ticket says to replace a drive, but not which slot. Here's what the demo do
 ## ⚠️ What it can't do yet
 
 - **It can't tell who answered.** The AI could make up a slot number and pass it along as mine. For now, I check what it sends to each tool. Next, I'd have the tool ask me directly, which MCP calls *elicitation*.
+- **It can't stop the AI from writing its own steps.** Steps from a runbook always show their source, so a step without one didn't come from a runbook.
 - **It trusts the runbook.** If the runbook is wrong, the checklist is too.
 - **It's small.** The demo has four tickets, and an approved runbook for only one kind of job.
 
