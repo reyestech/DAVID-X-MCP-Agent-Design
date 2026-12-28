@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "davidX": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "C:/Projects/DAVID-X-MCP-Agent-Design/server/server.py"],
+      "tools": ["read_ticket", "find_runbook", "build_checklist", "draft_notes"]
+    }
+  }
+}
